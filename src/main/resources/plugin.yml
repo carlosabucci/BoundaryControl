@@ -1,0 +1,24 @@
+name: ObsidianTrap
+version: 1.0
+main: org.xiiter.ObsidianTrap
+api-version: 1.8
+author: xiiter
+description: Prende jogadores dentro de obsidian
+
+commands:
+  obfree:
+    description: Liberta um jogador
+    usage: /obfree <jogador>
+    permission: obsidiantrap.free
+  obdebug:
+    description: Debug de obsidian trap
+    usage: /obdebug [jogador]
+    permission: obsidiantrap.debug
+
+permissions:
+  obsidiantrap.free:
+    description: Permite usar o comando obfree
+    default: op
+  obsidiantrap.debug:
+    description: Permite usar o comando de debug
+    default: op

@@ -1,0 +1,88 @@
+plugins {
+    id 'java'
+}
+
+group 'org.xiiter'
+version '1.0.0'
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+// Configuração de encoding para evitar problemas
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+
+    // Repositório principal do Spigot
+    maven {
+        name = 'spigotmc-repo'
+        url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/'
+    }
+
+    // Repositório do BungeeCord (necessário para dependências transientes)
+    maven {
+        name = 'bungeecord-repo'
+        url = 'https://oss.sonatype.org/content/repositories/snapshots'
+    }
+
+    // Repositório alternativo do Spigot
+    maven {
+        name = 'spigotmc-public'
+        url = 'https://hub.spigotmc.org/nexus/content/groups/public/'
+    }
+
+    // Repositório do Minecraft (caso necessário)
+    maven {
+        name = 'minecraft-repo'
+        url = 'https://libraries.minecraft.net/'
+    }
+}
+
+dependencies {
+    // Opção 1: Spigot API (recomendado)
+    compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
+
+    // Opção 2: Se a opção 1 falhar, descomente esta e comente a de cima
+    // compileOnly 'org.bukkit:bukkit:1.8.8-R0.1-SNAPSHOT'
+
+    // Opção 3: Versão mais nova e estável (recomendado para novos projetos)
+    // compileOnly 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT'
+}
+
+// Configuração do JAR
+jar {
+    archiveBaseName = 'OBGrabber'
+    archiveVersion = '1.0.0'
+    archiveClassifier = ''
+
+    // Remove o sufixiente -plain do arquivo
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    // Inclui resources
+    from(sourceSets.main.resources) {
+        include '**'
+    }
+}
+
+// Task para limpar builds antigas
+task cleanBuilds(type: Delete) {
+    delete fileTree('build/libs') {
+        exclude '**/*.jar'
+    }
+}
+
+// Task personalizada para build completo
+task buildPlugin(dependsOn: ['clean', 'jar']) {
+    group = 'build'
+    description = 'Limpa e constrói o plugin'
+
+    doLast {
+        println '╔═══════════════════════════════════════╗'
+        println '║  Plugin compilado com sucesso!        ║'
+        println "║  Arquivo: ${jar.archiveFileName.get()}║"
+        println '╚═══════════════════════════════════════╝'
+    }
+}
